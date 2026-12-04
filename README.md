@@ -1,12 +1,12 @@
 # crypt-pass
 
-Utilitário interativo em Python no terminal para ofuscar/codificar senhas em arquivos `.key` usando chave hexadecimal e semente aleatória, com listagem e recuperação interativa[cite: 7].
+Utilitário interativo em Python no terminal para ofuscar/codificar senhas em arquivos `.key` usando chave hexadecimal e semente aleatória, com listagem e recuperação interativa.
 
-Funciona em Linux, macOS e Windows[cite: 7].
+Funciona em Linux, macOS e Windows.
 
 ## Instalação
 
-Não requer dependências externas — utiliza apenas módulos nativos do Python (`configparser`, `getpass`, `os`, `random`, `string`, `time`)[cite: 7].
+Não requer dependências externas — utiliza apenas módulos nativos do Python (`configparser`, `getpass`, `os`, `random`, `string`, `time`).
 
 Execute o script diretamente:
 
