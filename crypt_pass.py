@@ -151,7 +151,6 @@ def main():
 			print("1 - Criptografar senha")
 			print("2 - Listar e descriptografar")
 			print("3 - Definir nova Private.key")
-			print("============================")
 
 			op = input("Opção: ").strip()
 			if op == "1":
