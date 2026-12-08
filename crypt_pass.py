@@ -146,7 +146,7 @@ def main():
 	try:
 		while True:
 			print("============================")
-			print(f"%s v%s v{ver}                [Ctrl+C] Sair")
+			print(f"{nome_prog} v{ver}           [Ctrl+C] Sair")
 			print("============================")
 			print("1 - Criptografar senha")
 			print("2 - Listar e descriptografar")
