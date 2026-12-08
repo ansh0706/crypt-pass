@@ -50,4 +50,4 @@ python3 crypt_pass.py
 * `3` — Criar ou substituir manualmente a `Private.key`
 
 
-* `0` — Sair do programa
+* `[Ctrl+C]` — Sair do programa
