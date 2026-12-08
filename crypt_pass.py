@@ -140,7 +140,7 @@ def descriptografar():
 	senha = bytes.fromhex(senha_hex).decode("utf-8", errors="replace")
 	print(f"Senha: {senha}")
 
-# Menu principal do programa
+# Menu interativo
 #===========================
 def main():
 	try:
