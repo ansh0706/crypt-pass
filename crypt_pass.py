@@ -9,7 +9,7 @@ import string
 import time
 
 # Nome e versão do programa
-#============================
+#==========================
 nome_prog = "crypt-pass"
 ver = "1.0"
 
@@ -164,7 +164,7 @@ def main():
 				print("Opção inválida.")
 				
 	# Trata o encerramento pelo teclado
-	#=========================
+	#==================================
 	except KeyboardInterrupt:
 		print("\nObrigado por usar o {nome_prog} v{ver}!")
 
