@@ -35,7 +35,7 @@ def pegar_chave():
 		return cfg.get("Chave", "privada")
 
 	# Gera chave aleatória em hex se não existir
-	#-------------------------------------------
+	#===========================================
 	bruta = "".join(random.choices(string.ascii_letters + string.digits, k=32))
 	chave_hex = bruta.encode("utf-8").hex().upper()
 
@@ -83,7 +83,7 @@ def criptografar():
 	c_int = int(chave_hex, 16)
 
 	# Combina chave, senha e seed em hexadecimal
-	#======================================================
+	#===========================================
 	mestre = format((c_int * (s_int + seed)), "X")
 
 	nome = f"senha_{time.strftime('%H%M%S_%d%m%Y')}.key"
@@ -146,7 +146,7 @@ def main():
 	try:
 		while True:
 			print("============================")
-			print(f"CryptPass v{ver}             [Ctrl+C] Sair")
+			print(f"%s v%s v{ver}                [Ctrl+C] Sair")
 			print("============================")
 			print("1 - Criptografar senha")
 			print("2 - Listar e descriptografar")
@@ -162,9 +162,11 @@ def main():
 				nova_chave()
 			else:
 				print("Opção inválida.")
-
+				
+	# Trata o encerramento pelo teclado
+	#=========================
 	except KeyboardInterrupt:
-		print("\nObrigado por usar o crypt-pass v1.0!")
+		print("\nObrigado por usar o {nome_prog} v{ver}!")
 
 # Inicializando Programa
 # ======================
