@@ -8,15 +8,15 @@ import random
 import string
 import time
 
-# Versão do script
-#=================
-ver = "1.4"
+# Nome e versão do programa
+#============================
+nome_prog = "crypt-pass"
+ver = "1.0"
 
 # Pasta onde ficam os arquivos de senha
 #======================================
 pasta = "CryptPass"
 arq_chave = "Private.key"
-
 
 # Garante que a pasta existe e retorna o caminho
 #===============================================
@@ -24,7 +24,6 @@ def prep_pasta():
 	if not os.path.exists(pasta):
 		os.makedirs(pasta)
 	return pasta
-
 
 # Busca ou cria a chave privada em hexadecimal
 #=============================================
@@ -47,7 +46,6 @@ def pegar_chave():
 	print("Private.key criada.")
 	return chave_hex
 
-
 # Cria ou sobrescreve a chave privada manualmente
 #================================================
 def nova_chave():
@@ -69,7 +67,6 @@ def nova_chave():
 
 	print("Private.key salva.")
 
-
 # Criptografa a senha e salva em um arquivo .key
 #===============================================
 def criptografar():
@@ -86,7 +83,7 @@ def criptografar():
 	c_int = int(chave_hex, 16)
 
 	# Combina chave, senha e seed em hexadecimal
-	#------------------------------------------
+	#======================================================
 	mestre = format((c_int * (s_int + seed)), "X")
 
 	nome = f"senha_{time.strftime('%H%M%S_%d%m%Y')}.key"
@@ -101,7 +98,6 @@ def criptografar():
 		cfg.write(f)
 
 	print(f"Salvo em: {caminho}")
-
 
 # Lista os arquivos salvos e descriptografa o escolhido
 #======================================================
@@ -144,30 +140,33 @@ def descriptografar():
 	senha = bytes.fromhex(senha_hex).decode("utf-8", errors="replace")
 	print(f"Senha: {senha}")
 
-
 # Menu principal do programa
 #===========================
 def main():
-	while True:
-		print(f"\n=== CryptPass v{ver} ===")
-		print("1 - Criptografar senha")
-		print("2 - Listar e descriptografar")
-		print("3 - Definir nova Private.key")
-		print("0 - Sair")
+	try:
+		while True:
+			print("============================")
+			print(f"CryptPass v{ver}             [Ctrl+C] Sair")
+			print("============================")
+			print("1 - Criptografar senha")
+			print("2 - Listar e descriptografar")
+			print("3 - Definir nova Private.key")
+			print("============================")
 
-		op = input("Opção: ").strip()
-		if op == "1":
-			criptografar()
-		elif op == "2":
-			descriptografar()
-		elif op == "3":
-			nova_chave()
-		elif op == "0":
-			print("Saindo...")
-			break
-		else:
-			print("Opção inválida.")
+			op = input("Opção: ").strip()
+			if op == "1":
+				criptografar()
+			elif op == "2":
+				descriptografar()
+			elif op == "3":
+				nova_chave()
+			else:
+				print("Opção inválida.")
 
+	except KeyboardInterrupt:
+		print("\nObrigado por usar o crypt-pass v1.0!")
 
+# Inicializando Programa
+# ======================
 if __name__ == "__main__":
-	main()
+    main()
